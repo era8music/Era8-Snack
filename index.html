@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Era8 Snake</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <main class="game-layout">
+        <section class="game-panel">
+          <div class="canvas-wrap">
+            <div class="hud hud-overlay">
+              <div class="hud-card">
+                <span>Score</span>
+                <strong id="score">0</strong>
+              </div>
+              <div class="hud-card">
+                <span>Best</span>
+                <strong id="bestScore">0</strong>
+              </div>
+              <button id="pauseBtn" class="pause-btn">Pause</button>
+            </div>
+
+            <canvas id="game" width="1152" height="648" aria-label="Jeu du serpent"></canvas>
+            <div class="overlay" id="overlay">
+              <div class="overlay-card menu-card">
+                <div class="title-logo">
+                  <span class="logo-glow"></span>
+                  <h2 id="overlayTitle">Era8 Snake</h2>
+                </div>
+                <p id="overlayText">Votre course neon commence ici.</p>
+                <div class="title-subtext">PRESS START · Flèches / WASD · Swipe · Manette PS4</div>
+
+                <label id="difficultyLabel" class="difficulty-label" for="difficultySelect">Difficulté</label>
+                <select id="difficultySelect" class="difficulty-select">
+                  <option value="easy">Facile</option>
+                  <option value="normal" selected>Normal</option>
+                  <option value="hard">Difficile</option>
+                </select>
+
+                <div id="settingsPanel" class="settings-panel hidden">
+                  <label id="languageLabel" class="settings-label" for="languageSelect">Langue</label>
+                  <select id="languageSelect" class="key-select">
+                    <option value="fr">Français</option>
+                    <option value="en">English</option>
+                  </select>
+
+                  <div class="settings-grid">
+                    <div class="settings-row">
+                      <label id="upKeyLabel" for="upKeySelect" class="settings-label">Haut</label>
+                      <select id="upKeySelect" class="key-select">
+                        <option value="ArrowUp">↑</option>
+                        <option value="W">W</option>
+                        <option value="Z">Z</option>
+                      </select>
+                    </div>
+                    <div class="settings-row">
+                      <label id="downKeyLabel" for="downKeySelect" class="settings-label">Bas</label>
+                      <select id="downKeySelect" class="key-select">
+                        <option value="ArrowDown">↓</option>
+                        <option value="S">S</option>
+                      </select>
+                    </div>
+                    <div class="settings-row">
+                      <label id="leftKeyLabel" for="leftKeySelect" class="settings-label">Gauche</label>
+                      <select id="leftKeySelect" class="key-select">
+                        <option value="ArrowLeft">←</option>
+                        <option value="Q">Q</option>
+                        <option value="A">A</option>
+                      </select>
+                    </div>
+                    <div class="settings-row">
+                      <label id="rightKeyLabel" for="rightKeySelect" class="settings-label">Droite</label>
+                      <select id="rightKeySelect" class="key-select">
+                        <option value="ArrowRight">→</option>
+                        <option value="D">D</option>
+                      </select>
+                    </div>
+                    <div class="settings-row">
+                      <label id="pauseKeyLabel" for="pauseKeySelect" class="settings-label">Pause</label>
+                      <select id="pauseKeySelect" class="key-select">
+                        <option value="Escape">Échap</option>
+                        <option value="P">P</option>
+                        <option value="Space">Espace</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <button id="backToMenuBtn" class="ghost-btn">Retour</button>
+                </div>
+
+                <div class="menu-actions">
+                  <button id="startBtn">Start</button>
+                  <button id="settingsBtn" class="ghost-btn">Paramètres</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <aside class="sidebar">
+          <div class="card">
+            <h2>Contrôles</h2>
+            <ul>
+              <li>Clavier : flèches ou WASD</li>
+              <li>Mobile : swipe ou boutons</li>
+              <li>Manette : sticks et D-pad</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h2>Objectif</h2>
+            <p>Mange les orbes, évite les murs et ton propre corps pour battre ton meilleur score.</p>
+          </div>
+
+          <div class="card">
+            <h2>Tableau des scores</h2>
+            <table class="score-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Score</th>
+                </tr>
+              </thead>
+              <tbody id="scoreboardBody"></tbody>
+            </table>
+          </div>
+
+          <div class="card controls-mobile">
+            <h2>Pad</h2>
+            <div class="pad-grid">
+              <button data-dir="up" class="pad-btn">▲</button>
+              <button data-dir="left" class="pad-btn">◀</button>
+              <button data-dir="down" class="pad-btn">▼</button>
+              <button data-dir="right" class="pad-btn">▶</button>
+            </div>
+          </div>
+        </aside>
+      </main>
+    </div>
+
+    <script src="game.js"></script>
+  </body>
+</html>
